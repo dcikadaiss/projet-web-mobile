@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceShare - Connexion</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            max-width: 900px;
+            width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .auth-visual {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+        }
+
+        .auth-visual h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .auth-visual p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .auth-visual-icon {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .auth-form-container {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-secondary);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-switch a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .auth-visual {
+                padding: 2rem;
+            }
+            
+            .auth-visual h2 {
+                font-size: 1.5rem;
+            }
+            
+            .auth-visual-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .auth-form-container {
+                padding: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-link {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 2rem;
+                color: var(--primary-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="home.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Retour à l'accueil
+    </a>
+
+    <div class="auth-container">
+        <!-- Visual Side -->
+        <div class="auth-visual">
+            <div class="auth-visual-icon">
+                <i class="fas fa-users" id="visualIcon"></i>
+            </div>
+            <h2 id="visualTitle">Rejoignez la communauté</h2>
+            <p id="visualDescription">
+                Découvrez les meilleurs prix partagés par des milliers d'utilisateurs et économisez sur vos achats quotidiens.
+            </p>
+        </div>
+
+        <!-- Form Side -->
+        <div class="auth-form-container">
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading"></div>
+            </div>
+
+            <div class="auth-header">
+                <h1 id="formTitle">Connexion</h1>
+                <p id="formSubtitle">Connectez-vous à votre compte</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Nom d'utilisateur</label>
+                    <input type="text" id="loginUsername" required placeholder="Entrez votre nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary full-width">
+                    Se connecter
+                </button>
+                <div class="form-switch">
+                    Pas encore de compte ? <a href="#" id="showRegister">Créer un compte</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerFullName">Nom complet</label>
+                        <input type="text" id="registerFullName" required placeholder="Votre nom complet">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerUsername">Nom d'utilisateur</label>
+                        <input type="text" id="registerUsername" required placeholder="Nom d'utilisateur unique">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Numéro de téléphone</label>
+                    <input type="tel" id="registerPhone" required placeholder="Votre numéro de téléphone">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerPassword">Mot de passe</label>
+                        <input type="password" id="registerPassword" required placeholder="Mot de passe sécurisé">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirmer</label>
+                        <input type="password" id="registerConfirmPassword" required placeholder="Confirmez le mot de passe">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">
+                    Créer mon compte
+                </button>
+                <div class="form-switch">
+                    Déjà un compte ? <a href="#" id="showLogin">Se connecter</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        let currentMode = 'login';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            if (app.currentUser) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Check URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const mode = urlParams.get('mode');
+            if (mode === 'register') {
+                switchToRegister();
+            }
+
+            // Initialize form events
+            initFormEvents();
+        });
+
+        function initFormEvents() {
+            // Form switching
+            document.getElementById('showRegister').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchToRegister();
+            });
+
+            document.getElementById('showLogin').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchToLogin();
+            });
+
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+        }
+
+        function switchToRegister() {
+            currentMode = 'register';
+            
+            // Hide login form, show register form
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'flex';
+            
+            // Update headers
+            document.getElementById('formTitle').textContent = 'Inscription';
+            document.getElementById('formSubtitle').textContent = 'Créez votre compte gratuit';
+            
+            // Update visual side
+            document.getElementById('visualIcon').className = 'fas fa-user-plus';
+            document.getElementById('visualTitle').textContent = 'Bienvenue !';
+            document.getElementById('visualDescription').textContent = 'Créez votre compte et rejoignez des milliers d\'utilisateurs qui économisent déjà avec PriceShare.';
+            
+            // Update URL
+            window.history.pushState({}, '', 'auth.html?mode=register');
+        }
+
+        function switchToLogin() {
+            currentMode = 'login';
+            
+            // Hide register form, show login form
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'flex';
+            
+            // Update headers
+            document.getElementById('formTitle').textContent = 'Connexion';
+            document.getElementById('formSubtitle').textContent = 'Connectez-vous à votre compte';
+            
+            // Update visual side
+            document.getElementById('visualIcon').className = 'fas fa-users';
+            document.getElementById('visualTitle').textContent = 'Content de vous revoir !';
+            document.getElementById('visualDescription').textContent = 'Connectez-vous pour accéder à votre tableau de bord et continuer à économiser avec la communauté.';
+            
+            // Update URL
+            window.history.pushState({}, '', 'auth.html');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            showLoading();
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            // Basic validation
+            if (!username || !password) {
+                hideLoading();
+                app.showNotification('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            // Simulate network delay
+            setTimeout(() => {
+                const result = app.login(username, password);
+                hideLoading();
+                
+                if (result.success) {
+                    app.showNotification(result.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    app.showNotification(result.message, 'error');
+                }
+            }, 1000);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showLoading();
+
+            const formData = {
+                fullName: document.getElementById('registerFullName').value.trim(),
+                username: document.getElementById('registerUsername').value.trim(),
+                phone: document.getElementById('registerPhone').value.trim(),
+                password: document.getElementById('registerPassword').value,
+                confirmPassword: document.getElementById('registerConfirmPassword').value
+            };
+
+            // Basic validation
+            if (!formData.fullName || !formData.username || !formData.phone || !formData.password || !formData.confirmPassword) {
+                hideLoading();
+                app.showNotification('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            if (formData.password.length < 6) {
+                hideLoading();
+                app.showNotification('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                return;
+            }
+
+            if (!validatePhone(formData.phone)) {
+                hideLoading();
+                app.showNotification('Veuillez entrer un numéro de téléphone valide', 'error');
+                return;
+            }
+
+            // Simulate network delay
+            setTimeout(() => {
+                const result = app.register(formData);
+                hideLoading();
+                
+                if (result.success) {
+                    app.showNotification(result.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    app.showNotification(result.message, 'error');
+                }
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

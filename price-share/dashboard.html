@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceShare - Tableau de bord</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: var(--bg-secondary);
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            padding: 2rem 0;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            border-radius: 20px;
+        }
+
+        .welcome-content {
+            text-align: center;
+        }
+
+        .welcome-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-content p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .quick-action {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-action:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .stat-icon.products {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+
+        .stat-icon.stores {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .stat-icon.savings {
+            background: linear-gradient(135deg, #45b7d1, #096dd9);
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .recent-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            padding: 2rem 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        .products-grid {
+            padding: 0 2rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-image {
+            height: 180px;
+            background: var(--bg-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image i {
+            font-size: 3rem;
+            color: var(--text-light);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .product-store {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-item.active,
+        .mobile-nav-item:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 80px;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .welcome-content h1 {
+                font-size: 2rem;
+            }
+
+            .quick-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .stat-card {
+                padding: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem 1rem;
+            }
+
+            .section-header {
+                padding: 1.5rem 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PriceShare</span>
+            </a>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Tableau de bord</a>
+                <a href="products.html" class="nav-link">Produits</a>
+                <a href="add-product.html" class="nav-link">Ajouter</a>
+                <a href="profile.html" class="nav-link">Profil</a>
+                <a href="#" class="nav-link" onclick="logout()">Déconnexion</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Bienvenue, <span id="userName">Utilisateur</span> !</h1>
+                    <p>Découvrez les dernières offres et gérez vos contributions à la communauté</p>
+                    <div class="quick-actions">
+                        <a href="add-product.html" class="quick-action">
+                            <i class="fas fa-plus"></i>
+                            Ajouter un produit
+                        </a>
+                        <a href="products.html" class="quick-action">
+                            <i class="fas fa-search"></i>
+                            Explorer les produits
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon products">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="userProductsCount">0</h3>
+                        <p>Produits que vous avez ajoutés</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stores">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalStores">12</h3>
+                        <p>Boutiques disponibles</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon savings">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>25%</h3>
+                        <p>Économies moyennes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Products -->
+            <div class="recent-section">
+                <div class="section-header">
+                    <h2>Produits récents</h2>
+                    <p>Les derniers produits ajoutés par la communauté</p>
+                </div>
+                <div class="products-grid" id="recentProductsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="dashboard.html" class="mobile-nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="products.html" class="mobile-nav-item">
+                <i class="fas fa-search"></i>
+                <span>Produits</span>
+            </a>
+            <a href="add-product.html" class="mobile-nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Ajouter</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!app.requireAuth()) {
+                return;
+            }
+
+            // Load dashboard data
+            loadDashboard();
+        });
+
+        function loadDashboard() {
+            // Update user info
+            const user = app.currentUser;
+            document.getElementById('userName').textContent = user.fullName;
+            
+            // Update user products count
+            const userProductsCount = app.products.filter(p => p.addedBy === user.username).length;
+            document.getElementById('userProductsCount').textContent = userProductsCount;
+            
+            // Update stores count
+            document.getElementById('totalStores').textContent = app.stores.length;
+            
+            // Load recent products
+            loadRecentProducts();
+        }
+
+        function loadRecentProducts() {
+            const recentProducts = app.products.slice(-6).reverse();
+            const grid = document.getElementById('recentProductsGrid');
+            
+            if (recentProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Aucun produit pour le moment</h3>
+                        <p>Soyez le premier à ajouter un produit à la communauté !</p>
+                        <a href="add-product.html" class="btn btn-primary" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i>
+                            Ajouter un produit
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = recentProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.image ? 
+                            `<img src="${product.image}" alt="${product.name}">` : 
+                            `<i class="fas fa-image"></i>`
+                        }
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h4 class="product-name">${product.name}</h4>
+                            <span class="product-price">${app.formatPrice(product.price)}</span>
+                        </div>
+                        <div class="product-store">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${product.store}
+                        </div>
+                        ${product.category ? `<span class="product-category">${product.category}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                app.logout();
+            }
+        }
+
+        // Auto-refresh data every 5 minutes
+        setInterval(loadRecentProducts, 5 * 60 * 1000);
+    </script>
+</body>
+</html>

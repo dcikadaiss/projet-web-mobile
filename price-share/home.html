@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceShare - Accueil</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Landing page specific styles */
+        .hero {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary-color);
+            animation: slideIn 1s ease-out 0.5s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Phone Mockup */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            background: linear-gradient(145deg, #1f2937, #374151);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .app-interface {
+            padding: 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .app-header {
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-bar {
+            background: var(--bg-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .product-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .product-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-image {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 8px;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-range {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* Problem Solution Section */
+        .problem-solution {
+            padding: 6rem 0;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .comparison-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .comparison-item.before {
+            background: linear-gradient(135deg, #fef3c7, #fed7d7);
+        }
+
+        .comparison-item.after {
+            background: linear-gradient(135deg, #d1fae5, #dbeafe);
+        }
+
+        .comparison-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 2rem;
+        }
+
+        .before .comparison-icon {
+            background: #fca5a5;
+            color: #dc2626;
+        }
+
+        .after .comparison-icon {
+            background: #6ee7b7;
+            color: #059669;
+        }
+
+        .comparison-item h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-item ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .comparison-item li {
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .before li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .after li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #059669;
+            font-weight: bold;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 6rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .step-visual {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .benefits-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .benefits-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .benefit-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-item h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .benefit-item p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Savings Card */
+        .benefits-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .savings-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .savings-amount {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .currency {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .savings-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Download CTA Section */
+        .download-cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: var(--text-primary);
+        }
+
+        .download-btn i {
+            font-size: 2rem;
+        }
+
+        .download-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .download-store {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: block;
+        }
+
+        .cta-note {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .link-group h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .link-group a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .link-group a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .animate-slide {
+            animation: slideUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+                padding: 0 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2.75rem;
+                line-height: 1.2;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+                max-width: 600px;
+                margin: 0 auto 2rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 2rem 3rem;
+            }
+
+            .phone-mockup {
+                width: 260px;
+                height: 520px;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                max-width: 600px;
+            }
+            
+            .benefits-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .benefits-visual {
+                order: -1;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .steps-container {
+                gap: 2rem;
+            }
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-content {
+            background: white;
+            margin: 80px 1rem 1rem;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active .mobile-menu-content {
+            transform: translateY(0);
+        }
+
+        .mobile-menu .nav-link {
+            display: block;
+            padding: 1rem 0;
+            text-align: center;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.125rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu .nav-link:last-of-type {
+            border-bottom: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-auth-buttons .btn {
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 0.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: var(--bg-secondary);
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            transform-origin: center;
+            border-radius: 1px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero {
+                padding: 5rem 0 3rem;
+                min-height: auto;
+            }
+
+            .hero-container {
+                padding: 0 1rem;
+                gap: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.25rem;
+                line-height: 1.3;
+                margin-bottom: 1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+                line-height: 1.6;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-buttons .btn {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.95rem;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .hero-stats {
+                justify-content: space-between;
+                gap: 1rem;
+                padding-top: 1.5rem;
+                flex-wrap: nowrap;
+            }
+
+            .stat {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+            
+            .phone-mockup {
+                width: 220px;
+                height: 440px;
+                margin: 0 auto;
+            }
+
+            /* Sections spacing */
+            .problem-solution,
+            .features,
+            .how-it-works,
+            .benefits,
+            .download-cta {
+                padding: 4rem 0;
+            }
+            
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.875rem;
+                line-height: 1.3;
+                margin-bottom: 0.75rem;
+            }
+
+            .section-header p {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .feature-card {
+                padding: 1.75rem 1.5rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1.125rem;
+            }
+
+            .comparison-grid {
+                gap: 1.5rem;
+                margin: 0 auto;
+            }
+
+            .comparison-item {
+                padding: 1.5rem;
+            }
+
+            .comparison-item h3 {
+                font-size: 1.25rem;
+            }
+            
+            .steps-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 2.5rem;
+            }
+
+            .step {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .benefits-content {
+                gap: 2.5rem;
+            }
+
+            .benefits-text h2 {
+                font-size: 1.875rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .benefit-item {
+                gap: 0.875rem;
+            }
+
+            .benefit-item i {
+                width: 45px;
+                height: 45px;
+                font-size: 1.125rem;
+            }
+
+            .savings-card {
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                max-width: 350px;
+                margin: 0 auto 2rem;
+            }
+
+            .download-btn {
+                padding: 1rem 1.5rem;
+            }
+
+            .cta-content h2 {
+                font-size: 1.875rem;
+                line-height: 1.3;
+            }
+
+            .cta-content p {
+                font-size: 1rem;
+            }
+            
+            .footer {
+                padding: 3rem 0 1.5rem;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+
+            .nav-container {
+                padding: 0.875rem 1rem;
+            }
+
+            .hero {
+                padding: 4rem 0 2.5rem;
+            }
+
+            .hero-container {
+                padding: 0 0.75rem;
+            }
+            
+            .hero-title {
+                font-size: 1.875rem;
+                line-height: 1.2;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .hero-buttons .btn {
+                padding: 0.8rem 1.25rem;
+                font-size: 0.9rem;
+                max-width: 280px;
+            }
+
+            .hero-stats {
+                gap: 0.5rem;
+                padding-top: 1.25rem;
+            }
+
+            .stat-number {
+                font-size: 1.25rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+            
+            .phone-mockup {
+                width: 200px;
+                height: 400px;
+            }
+
+            /* Ultra mobile sections */
+            .problem-solution,
+            .features,
+            .how-it-works,
+            .benefits,
+            .download-cta {
+                padding: 3rem 0;
+            }
+            
+            .section-header {
+                margin-bottom: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.625rem;
+                line-height: 1.25;
+            }
+
+            .section-header p {
+                font-size: 0.9rem;
+            }
+            
+            .feature-card {
+                padding: 1.5rem 1.25rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1rem;
+            }
+
+            .feature-card p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.25rem;
+            }
+
+            .comparison-item {
+                padding: 1.25rem;
+            }
+
+            .comparison-item h3 {
+                font-size: 1.125rem;
+            }
+
+            .comparison-item li {
+                font-size: 0.9rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .step {
+                padding: 1.25rem;
+            }
+
+            .step h3 {
+                font-size: 1.25rem;
+            }
+
+            .step p {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .step-visual {
+                width: 70px;
+                height: 70px;
+                font-size: 1.75rem;
+            }
+            
+            .benefits-text h2 {
+                font-size: 1.625rem;
+                line-height: 1.25;
+            }
+
+            .benefit-item {
+                gap: 0.75rem;
+            }
+
+            .benefit-item i {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .benefit-item h4 {
+                font-size: 1rem;
+            }
+
+            .benefit-item p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .savings-card {
+                padding: 1.25rem;
+            }
+
+            .amount {
+                font-size: 2rem;
+            }
+
+            .currency {
+                font-size: 1rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 1.625rem;
+                line-height: 1.25;
+            }
+
+            .cta-content p {
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+            }
+
+            .download-buttons {
+                max-width: 300px;
+            }
+
+            .download-btn {
+                padding: 0.875rem 1.25rem;
+                flex-direction: row;
+                gap: 0.75rem;
+            }
+
+            .download-btn i {
+                font-size: 1.5rem;
+            }
+
+            .download-text {
+                font-size: 0.8rem;
+            }
+
+            .download-store {
+                font-size: 0.9rem;
+            }
+
+            .mobile-menu-content {
+                margin: 70px 0.75rem 0.75rem;
+                padding: 1.5rem;
+            }
+
+            .mobile-menu .nav-link {
+                font-size: 1rem;
+                padding: 0.875rem 0;
+            }
+
+            .mobile-auth-buttons .btn {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PriceShare</span>
+            </a>
+            <div class="nav-menu">
+                <a href="#features" class="nav-link">Fonctionnalités</a>
+                <a href="#how-it-works" class="nav-link">Comment ça marche</a>
+                <a href="#download" class="nav-link">Télécharger</a>
+                <a href="auth.html" class="btn btn-outline">Connexion</a>
+                <a href="auth.html?mode=register" class="btn btn-primary">S'inscrire</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="#features" class="nav-link">Fonctionnalités</a>
+            <a href="#how-it-works" class="nav-link">Comment ça marche</a>
+            <a href="#download" class="nav-link">Télécharger</a>
+            <div class="mobile-auth-buttons">
+                <a href="auth.html" class="btn btn-outline">Connexion</a>
+                <a href="auth.html?mode=register" class="btn btn-primary">S'inscrire</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Comparez les prix, 
+                    <span class="highlight">économisez ensemble</span>
+                </h1>
+                <p class="hero-subtitle">
+                    La première application collaborative pour comparer les prix en temps réel.
+                    Rejoignez la communauté et découvrez les meilleures offres près de chez vous.
+                </p>
+                <div class="hero-buttons">
+                    <a href="auth.html?mode=register" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Rejoindre maintenant
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        En savoir plus
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="statsUsers">15,000</span>
+                        <span class="stat-label">Utilisateurs actifs</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="statsProducts">50,000</span>
+                        <span class="stat-label">Produits comparés</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">25%</span>
+                        <span class="stat-label">Économies moyennes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-interface">
+                            <div class="app-header">
+                                <div class="search-bar">
+                                    <i class="fas fa-search"></i>
+                                    <span>Rechercher un produit...</span>
+                                </div>
+                            </div>
+                            <div class="product-cards">
+                                <div class="product-card animate-slide">
+                                    <div class="product-image"></div>
+                                    <div class="product-info">
+                                        <div class="product-name">iPhone 15</div>
+                                        <div class="price-range">799,000 - 899,000 FCFA</div>
+                                    </div>
+                                </div>
+                                <div class="product-card animate-slide" style="animation-delay: 0.2s;">
+                                    <div class="product-image"></div>
+                                    <div class="product-info">
+                                        <div class="product-name">MacBook Air</div>
+                                        <div class="price-range">1,199,000 - 1,399,000 FCFA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="problem-solution">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fini la galère pour trouver le meilleur prix</h2>
+                <p>Nous transformons la recherche du meilleur prix en expérience collaborative</p>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-item before">
+                    <div class="comparison-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3>Avant PriceShare</h3>
+                    <ul>
+                        <li>Recherches fastidieuses sur plusieurs sites</li>
+                        <li>Prix obsolètes et non fiables</li>
+                        <li>Aucune information sur les magasins locaux</li>
+                        <li>Perte de temps et d'argent</li>
+                    </ul>
+                </div>
+                <div class="comparison-item after">
+                    <div class="comparison-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Avec PriceShare</h3>
+                    <ul>
+                        <li>Prix actualisés par la communauté</li>
+                        <li>Comparaison instantanée et fiable</li>
+                        <li>Localisation des meilleures offres</li>
+                        <li>Économies garanties</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Des fonctionnalités pensées pour vous</h2>
+                <p>Découvrez tout ce que PriceShare peut faire pour vous aider à économiser</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>Recherche Intelligente</h3>
+                    <p>Filtrez par prix, localisation et catégorie. Trouvez exactement ce que vous cherchez en quelques secondes.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Communauté Active</h3>
+                    <p>Bénéficiez de l'expérience collective. Chaque utilisateur contribue à enrichir la base de données.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Historique des Prix</h3>
+                    <p>Visualisez l'évolution des prix dans le temps. Achetez au meilleur moment.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Géolocalisation</h3>
+                    <p>Trouvez les meilleures offres près de chez vous. Économisez aussi sur les frais de transport.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Ajout Facile</h3>
+                    <p>Partagez vos découvertes en un clic. Prenez une photo, ajoutez le prix, c'est fait !</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Alertes Prix</h3>
+                    <p>Soyez notifié quand le prix de votre produit favori baisse. Ne ratez plus aucune bonne affaire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comment ça marche ?</h2>
+                <p>Rejoignez la communauté en 3 étapes simples</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Inscrivez-vous</h3>
+                        <p>Créez votre compte gratuitement en quelques secondes. Aucune information de paiement requise.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Explorez</h3>
+                        <p>Découvrez les prix partagés par la communauté. Comparez et trouvez les meilleures offres.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Contribuez</h3>
+                        <p>Partagez vos découvertes avec la communauté. Plus nous sommes nombreux, plus nous économisons !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <h2>Pourquoi choisir PriceShare ?</h2>
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <i class="fas fa-piggy-bank"></i>
+                            <div>
+                                <h4>Économies garanties</h4>
+                                <p>25% d'économies en moyenne grâce à notre communauté active</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Gain de temps</h4>
+                                <p>Fini les recherches fastidieuses, trouvez le meilleur prix instantanément</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Fiabilité</h4>
+                                <p>Informations vérifiées et actualisées par la communauté</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>Gratuit à vie</h4>
+                                <p>Toutes les fonctionnalités essentielles, gratuitement et pour toujours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="benefits-visual">
+                    <div class="savings-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Vos économies ce mois</span>
+                        </div>
+                        <div class="savings-amount">
+                            <span class="amount" id="savingsAmount">88,500</span>
+                            <span class="currency">FCFA</span>
+                        </div>
+                        <div class="savings-details">
+                            <div class="detail">
+                                <span class="label">Meilleure économie</span>
+                                <span class="value">19,200 FCFA sur un smartphone</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Produits comparés</span>
+                                <span class="value">24</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section id="download" class="download-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Prêt à commencer à économiser ?</h2>
+                <p>Rejoignez des milliers d'utilisateurs qui économisent déjà avec PriceShare</p>
+                <div class="download-buttons">
+                    <a href="auth.html?mode=register" class="download-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <div>
+                            <span class="download-text">S'inscrire sur</span>
+                            <span class="download-store">PriceShare</span>
+                        </div>
+                    </a>
+                    <a href="auth.html" class="download-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <div>
+                            <span class="download-text">Se connecter à</span>
+                            <span class="download-store">PriceShare</span>
+                        </div>
+                    </a>
+                </div>
+                <p class="cta-note">
+                    <i class="fas fa-shield-alt"></i>
+                    Inscription 100% gratuite et sécurisée
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>PriceShare</span>
+                    </div>
+                    <p>La comparaison de prix collaborative qui vous fait économiser.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Produit</h4>
+                        <a href="#features">Fonctionnalités</a>
+                        <a href="auth.html?mode=register">S'inscrire</a>
+                        <a href="#how-it-works">Aide</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Légal</h4>
+                        <a href="#">Conditions d'utilisation</a>
+                        <a href="#">Politique de confidentialité</a>
+                        <a href="#">Mentions légales</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Contact</h4>
+                        <a href="#">Support</a>
+                        <a href="#">Partenariats</a>
+                        <a href="#">Presse</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PriceShare. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            if (app.currentUser) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Initialize navigation
+            initMobileNavigation();
+            
+            // Animate numbers
+            animateNumbers();
+            
+            // Smooth scrolling
+            initSmoothScrolling();
+        });
+
+        function initMobileNavigation() {
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-menu .nav-link');
+
+            if (!hamburger || !mobileMenu) return;
+
+            // Toggle mobile menu
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+            });
+
+            // Close menu when clicking on links
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Close menu when clicking outside
+            mobileMenu.addEventListener('click', function(e) {
+                if (e.target === mobileMenu) {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        function animateNumbers() {
+            const usersStat = document.getElementById('statsUsers');
+            const productsStat = document.getElementById('statsProducts');
+            
+            animateCounter(usersStat, 15000, 2000);
+            animateCounter(productsStat, 50000, 2500);
+        }
+
+        function animateCounter(element, target, duration) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const updateCounter = () => {
+                if (current < target) {
+                    current += increment;
+                    if (current > target) current = target;
+                    
+                    const displayValue = Math.floor(current).toLocaleString('fr-FR');
+                    element.textContent = displayValue;
+                    
+                    requestAnimationFrame(updateCounter);
+                }
+            };
+
+            // Start animation when element is visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(element);
+        }
+
+        function initSmoothScrolling() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Animate elements on scroll
+        const observeElements = () => {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'all 0.6s ease';
+                observer.observe(element);
+            });
+        };
+
+        // Initialize on load
+        window.addEventListener('load', observeElements);
+    </script>
+</body>
+</html>

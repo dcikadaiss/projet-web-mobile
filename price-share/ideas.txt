@@ -1,0 +1,215 @@
+CAS D'UTILISATION - APPLICATION COMPARATEUR DE PRIX
+COLLABORATIF
+
+
+1. INSCRIPTION D'UN NOUVEL UTILISATEUR
+
+Acteur Principal : Utilisateur non authentifié
+Précondition : L'utilisateur a téléchargé et ouvert l'application
+Scénario Principal :
+
+  1. L'utilisateur clique sur "Créer un compte"
+
+  2. Le système affiche le formulaire d'inscription
+
+  3. L'utilisateur renseigne :
+
+        o   Nom complet
+
+        o   Nom d'utilisateur (unique)
+
+        o   Numéro de téléphone
+
+        o   Mot de passe (avec confirmation)
+
+  4. L'utilisateur soumet le formulaire
+
+  5. Le système valide les données et crée le compte
+
+  6. Le système redirige vers la page de connexion
+     Postcondition : Le compte est créé, l'utilisateur peut se
+     connecter
+
+
+2. CONNEXION AU COMPTE
+
+Acteur Principal : Utilisateur inscrit
+Précondition : L'utilisateur a un compte valide
+Scénario Principal :
+
+  1. L'utilisateur saisit son nom d'utilisateur
+
+  2. L'utilisateur saisit son mot de passe
+
+  3. L'utilisateur clique sur "Se connecter"
+
+  4. Le système authentifie les identifiants
+  5. Le système redirige vers le tableau de bord principal
+     Alternative : Identifiants incorrects → message d'erreur
+     Postcondition : Session utilisateur active
+
+
+3. CONSULTATION DES BOUTIQUES
+
+Acteur Principal : Utilisateur connecté
+Précondition : Session active
+Scénario Principal :
+
+  1. Le système affiche la liste des boutiques enregistrées
+
+  2. L'utilisateur peut :
+
+        o   Parcourir la liste par défilement
+
+        o   Filtrer par localisation
+
+        o   Rechercher une boutique par nom
+
+  3. L'utilisateur sélectionne une boutique pour voir ses détails
+     Postcondition : Accès aux produits de la boutique
+
+
+4. CONSULTATION DES PRODUITS
+
+Acteur Principal : Utilisateur connecté
+Précondition : Session active
+Scénario Principal :
+
+  1. Le système affiche la liste des produits enregistrés
+
+  2. L'utilisateur peut :
+
+        o   Parcourir les produits par catégorie
+
+        o   Utiliser la barre de recherche
+
+        o   Trier par prix ou popularité
+
+  3. L'utilisateur sélectionne un produit pour voir :
+
+        o   Historique des prix
+
+        o   Boutiques où il est disponible
+        o   Détails du produit
+            Postcondition : Accès aux détails du produit
+
+
+5. ENREGISTREMENT D'UN NOUVEAU PRODUIT
+
+Acteur Principal : Utilisateur connecté
+Précondition : Session active
+Scénario Principal :
+
+  1. L'utilisateur clique sur "Ajouter un produit"
+
+  2. Le système affiche le formulaire d'enregistrement
+
+  3. L'utilisateur saisit :
+
+        o   Nom de la boutique (sélection via liste)
+
+        o   Nom du produit
+
+        o   Prix du produit
+
+  4. L'utilisateur sélectionne une image depuis sa galerie
+
+  5. L'utilisateur clique sur "Enregistrer"
+
+  6. Le système valide et enregistre les données
+
+  7. Confirmation d'enregistrement
+     Alternative : Données invalides → message d'erreur
+     Postcondition : Nouveau produit ajouté à la base
+
+
+6. RECHERCHE AVANCÉE DE PRODUITS
+
+Acteur Principal : Utilisateur connecté
+Précondition : Session active
+Scénario Principal :
+
+  1. L'utilisateur utilise la barre de recherche avancée
+
+  2. Applique des filtres :
+
+        o   Plage de prix
+
+        o   Rayon géographique
+
+        o   Catégorie de produit
+        o   Boutique spécifique
+
+  3. Le système affiche les résultats filtrés
+
+  4. L'utilisateur peut comparer les prix
+     Postcondition : Liste de produits correspondant aux critères
+
+
+7. GESTION DU PROFIL UTILISATEUR
+
+Acteur Principal : Utilisateur connecté
+Précondition : Session active
+Scénario Principal :
+
+  1. L'utilisateur accède à son profil
+
+  2. Peut modifier :
+
+        o   Photo de profil
+
+        o   Informations personnelles
+
+        o   Préférences de notification
+
+  3. Consulter son historique de contributions
+
+  4. Déconnecter sa session
+     Postcondition : Profil mis à jour
+
+
+8. COMPARATION DE PRIX EN TEMPS RÉEL
+
+Acteur Principal : Utilisateur connecté
+Précondition : Session active, produit sélectionné
+Scénario Principal :
+
+  1. L'utilisateur sélectionne un produit
+
+  2. Le système affiche automatiquement :
+
+        o   Prix minimum/maximum
+
+        o   Moyenne des prix
+
+        o   Graphique d'évolution temporelle
+
+        o   Carte des boutiques avec prix
+   3. L'utilisateur peut identifier le meilleur prix
+       Postcondition : Prise de décision d'achat éclairée
+
+
+Diagramme des Cas d'Utilisation :
+
+text
+
+[Utilisateur] --> (S'inscrire)
+
+[Utilisateur] --> (Se connecter)
+
+[Utilisateur Connecté] --> (Consulter boutiques)
+
+[Utilisateur Connecté] --> (Consulter produits)
+
+[Utilisateur Connecté] --> (Enregistrer produit)
+
+[Utilisateur Connecté] --> (Recherche avancée)
+
+[Utilisateur Connecté] --> (Gérer profil)
+
+[Utilisateur Connecté] --> (Comparer prix)
+
+Ces cas d'utilisation couvrent les fonctionnalités essentielles telles
+que décrites dans le cahier des charges, en mettant l'accent sur
+l'aspect collaboratif et l'expérience utilisateur intuitive.
+

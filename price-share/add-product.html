@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceShare - Ajouter un produit</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: var(--bg-secondary);
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+        }
+
+        .form-body {
+            padding: 2.5rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Image Upload Styles */
+        .image-upload-container {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .image-upload-container.has-image {
+            border-style: solid;
+            border-color: var(--accent-color);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .upload-placeholder {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .upload-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .image-upload-container:hover .upload-placeholder i {
+            color: var(--primary-color);
+        }
+
+        .upload-placeholder h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .upload-placeholder p {
+            font-size: 0.875rem;
+        }
+
+        .image-preview {
+            display: none;
+        }
+
+        .image-preview.active {
+            display: block;
+        }
+
+        .preview-image {
+            max-width: 250px;
+            max-height: 200px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1rem;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-remove {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-remove:hover {
+            background: #b91c1c;
+        }
+
+        /* Form Validation */
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #dc2626;
+            background: rgba(220, 38, 38, 0.05);
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* Character Counter */
+        .char-counter {
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .char-counter.warning {
+            color: var(--secondary-color);
+        }
+
+        .char-counter.error {
+            color: #dc2626;
+        }
+
+        /* Success State */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-state.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 2rem;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-item.active,
+        .mobile-nav-item:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 80px;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .form-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .image-upload-container {
+                padding: 1.5rem;
+            }
+
+            .success-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-body {
+                padding: 1.5rem 1rem;
+            }
+
+            .upload-placeholder i {
+                font-size: 2rem;
+            }
+
+            .preview-image {
+                max-width: 200px;
+                max-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PriceShare</span>
+            </a>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+                <a href="products.html" class="nav-link">Produits</a>
+                <a href="add-product.html" class="nav-link active">Ajouter</a>
+                <a href="profile.html" class="nav-link">Profil</a>
+                <a href="#" class="nav-link" onclick="logout()">Déconnexion</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Ajouter un produit</h1>
+                <p>Partagez vos découvertes avec la communauté et aidez les autres à économiser</p>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-plus-circle"></i> Nouveau produit</h2>
+                    <p>Remplissez les informations ci-dessous pour ajouter votre produit</p>
+                </div>
+
+                <div class="form-body">
+                    <!-- Form Content -->
+                    <form id="addProductForm" class="form-content">
+                        <!-- Product Info Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-info-circle"></i>
+                                Informations du produit
+                            </h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productName">Nom du produit *</label>
+                                    <input 
+                                        type="text" 
+                                        id="productName" 
+                                        required 
+                                        placeholder="Ex: iPhone 15 Pro 128GB"
+                                        maxlength="100"
+                                    >
+                                    <div class="error-message">Veuillez entrer le nom du produit</div>
+                                    <div class="char-counter" id="nameCounter">0/100</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productPrice">Prix (FCFA) *</label>
+                                    <input 
+                                        type="number" 
+                                        id="productPrice" 
+                                        required 
+                                        min="0" 
+                                        step="1"
+                                        placeholder="Ex: 850000"
+                                    >
+                                    <div class="error-message">Veuillez entrer un prix valide</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productStore">Boutique/Supermarché *</label>
+                                    <select id="productStore" required>
+                                        <option value="">Sélectionner une boutique</option>
+                                    </select>
+                                    <div class="error-message">Veuillez sélectionner une boutique</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productCategory">Catégorie</label>
+                                    <select id="productCategory">
+                                        <option value="">Sélectionner une catégorie</option>
+                                        <option value="Électronique">Électronique</option>
+                                        <option value="Alimentation">Alimentation</option>
+                                        <option value="Vêtements">Vêtements</option>
+                                        <option value="Maison">Maison</option>
+                                        <option value="Beauté">Beauté</option>
+                                        <option value="Sport">Sport</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productDescription">Description (optionnelle)</label>
+                                <textarea 
+                                    id="productDescription" 
+                                    rows="3" 
+                                    placeholder="Décrivez brièvement le produit, ses caractéristiques..."
+                                    maxlength="500"
+                                ></textarea>
+                                <div class="char-counter" id="descCounter">0/500</div>
+                            </div>
+                        </div>
+
+                        <!-- Image Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-camera"></i>
+                                Photo du produit
+                            </h3>
+                            <div class="image-upload-container" onclick="triggerFileInput()">
+                                <input 
+                                    type="file" 
+                                    id="productImage" 
+                                    class="upload-input" 
+                                    accept="image/*"
+                                    onchange="handleImageSelect(event)"
+                                >
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <h4>Ajouter une photo</h4>
+                                    <p>Cliquez ici pour sélectionner une image depuis votre galerie</p>
+                                    <small>Formats acceptés: JPG, PNG, WebP • Taille max: 5MB</small>
+                                </div>
+                                <div class="image-preview" id="imagePreview">
+                                    <img class="preview-image" id="previewImage" alt="Aperçu">
+                                    <div class="image-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="changeImage(event)">
+                                            <i class="fas fa-edit"></i>
+                                            Changer
+                                        </button>
+                                        <button type="button" class="btn btn-remove" onclick="removeImage(event)">
+                                            <i class="fas fa-trash"></i>
+                                            Supprimer
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-section">
+                            <button type="submit" class="btn btn-primary full-width">
+                                <i class="fas fa-plus"></i>
+                                Ajouter le produit
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success State -->
+                    <div class="success-state" id="successState">
+                        <div class="success-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h2>Produit ajouté avec succès !</h2>
+                        <p>Votre produit a été ajouté à la base de données et sera visible par tous les utilisateurs.</p>
+                        <div class="success-actions">
+                            <a href="add-product.html" class="btn btn-secondary">
+                                <i class="fas fa-plus"></i>
+                                Ajouter un autre
+                            </a>
+                            <a href="products.html" class="btn btn-primary">
+                                <i class="fas fa-search"></i>
+                                Voir tous les produits
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="products.html" class="mobile-nav-item">
+                <i class="fas fa-search"></i>
+                <span>Produits</span>
+            </a>
+            <a href="add-product.html" class="mobile-nav-item active">
+                <i class="fas fa-plus-circle"></i>
+                <span>Ajouter</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        let selectedImage = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!app.requireAuth()) {
+                return;
+            }
+
+            // Initialize page
+            initializePage();
+        });
+
+        function initializePage() {
+            // Populate store select
+            populateStoreSelect();
+            
+            // Initialize form events
+            initializeFormEvents();
+            
+            // Initialize character counters
+            initializeCharCounters();
+        }
+
+        function populateStoreSelect() {
+            const storeSelect = document.getElementById('productStore');
+            app.stores.forEach(store => {
+                const option = document.createElement('option');
+                option.value = store;
+                option.textContent = store;
+                storeSelect.appendChild(option);
+            });
+        }
+
+        function initializeFormEvents() {
+            const form = document.getElementById('addProductForm');
+            form.addEventListener('submit', handleFormSubmit);
+
+            // Real-time validation
+            const requiredFields = ['productName', 'productPrice', 'productStore'];
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                field.addEventListener('blur', () => validateField(field));
+                field.addEventListener('input', () => clearFieldError(field));
+            });
+        }
+
+        function initializeCharCounters() {
+            const nameInput = document.getElementById('productName');
+            const descInput = document.getElementById('productDescription');
+            const nameCounter = document.getElementById('nameCounter');
+            const descCounter = document.getElementById('descCounter');
+
+            nameInput.addEventListener('input', () => {
+                updateCharCounter(nameInput, nameCounter, 100);
+            });
+
+            descInput.addEventListener('input', () => {
+                updateCharCounter(descInput, descCounter, 500);
+            });
+        }
+
+        function updateCharCounter(input, counter, maxLength) {
+            const currentLength = input.value.length;
+            counter.textContent = `${currentLength}/${maxLength}`;
+            
+            counter.classList.remove('warning', 'error');
+            if (currentLength > maxLength * 0.8) {
+                counter.classList.add('warning');
+            }
+            if (currentLength > maxLength * 0.95) {
+                counter.classList.add('error');
+            }
+        }
+
+        function triggerFileInput() {
+            if (!document.getElementById('imagePreview').classList.contains('active')) {
+                document.getElementById('productImage').click();
+            }
+        }
+
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file
+            if (!file.type.startsWith('image/')) {
+                app.showNotification('Veuillez sélectionner un fichier image valide', 'error');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) { // 5MB
+                app.showNotification('La taille du fichier ne doit pas dépasser 5MB', 'error');
+                return;
+            }
+
+            // Process image
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectedImage = e.target.result;
+                showImagePreview(selectedImage);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showImagePreview(imageSrc) {
+            const container = document.querySelector('.image-upload-container');
+            const placeholder = document.getElementById('uploadPlaceholder');
+            const preview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+
+            previewImage.src = imageSrc;
+            placeholder.style.display = 'none';
+            preview.classList.add('active');
+            container.classList.add('has-image');
+        }
+
+        function changeImage(event) {
+            event.stopPropagation();
+            document.getElementById('productImage').click();
+        }
+
+        function removeImage(event) {
+            event.stopPropagation();
+            
+            const container = document.querySelector('.image-upload-container');
+            const placeholder = document.getElementById('uploadPlaceholder');
+            const preview = document.getElementById('imagePreview');
+            
+            selectedImage = null;
+            document.getElementById('productImage').value = '';
+            
+            preview.classList.remove('active');
+            placeholder.style.display = 'block';
+            container.classList.remove('has-image');
+        }
+
+        function validateField(field) {
+            const formGroup = field.closest('.form-group');
+            const value = field.value.trim();
+            
+            if (field.hasAttribute('required') && !value) {
+                formGroup.classList.add('error');
+                return false;
+            }
+            
+            if (field.type === 'number' && value && (isNaN(value) || parseFloat(value) < 0)) {
+                formGroup.classList.add('error');
+                return false;
+            }
+            
+            formGroup.classList.remove('error');
+            return true;
+        }
+
+        function clearFieldError(field) {
+            const formGroup = field.closest('.form-group');
+            formGroup.classList.remove('error');
+        }
+
+        function validateForm() {
+            const requiredFields = ['productName', 'productPrice', 'productStore'];
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            if (!validateForm()) {
+                app.showNotification('Veuillez corriger les erreurs dans le formulaire', 'error');
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading"></div> Ajout en cours...';
+            submitBtn.disabled = true;
+
+            // Collect form data
+            const formData = {
+                name: document.getElementById('productName').value.trim(),
+                price: parseInt(document.getElementById('productPrice').value),
+                store: document.getElementById('productStore').value,
+                category: document.getElementById('productCategory').value,
+                description: document.getElementById('productDescription').value.trim(),
+                image: selectedImage
+            };
+
+            // Simulate processing delay
+            setTimeout(() => {
+                try {
+                    // Add product
+                    app.addProduct(formData);
+                    
+                    // Show success
+                    showSuccess();
+                    
+                    app.showNotification('Produit ajouté avec succès !', 'success');
+                } catch (error) {
+                    console.error('Error adding product:', error);
+                    app.showNotification('Une erreur est survenue lors de l\'ajout du produit', 'error');
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            }, 1500);
+        }
+
+        function showSuccess() {
+            document.querySelector('.form-content').style.display = 'none';
+            document.getElementById('successState').classList.add('active');
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                app.logout();
+            }
+        }
+    </script>
+</body>
+</html>

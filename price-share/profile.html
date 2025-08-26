@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceShare - Mon Profil</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: var(--bg-secondary);
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+
+        /* Profile Layout */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            height: fit-content;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-username {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .profile-body {
+            padding: 2rem;
+        }
+
+        .profile-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .profile-info-text {
+            flex: 1;
+        }
+
+        .profile-info-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .stats-header {
+            padding: 2rem 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .stats-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-header p {
+            color: var(--text-secondary);
+        }
+
+        .stats-grid {
+            padding: 0 2rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* Products Section */
+        .products-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .products-header {
+            padding: 2rem 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .products-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .products-header p {
+            color: var(--text-secondary);
+        }
+
+        .products-list {
+            padding: 0 2rem 2rem;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .product-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .product-thumb {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-thumb i {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-store {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-date {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .product-price {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .empty-state h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            margin-bottom: 2rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-item.active,
+        .mobile-nav-item:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 80px;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .profile-header {
+                padding: 1.5rem;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+
+            .profile-name {
+                font-size: 1.5rem;
+            }
+
+            .profile-body {
+                padding: 1.5rem;
+            }
+
+            .stats-header,
+            .products-header {
+                padding: 1.5rem 1.5rem 0;
+            }
+
+            .stats-grid {
+                padding: 0 1.5rem 1.5rem;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-list {
+                padding: 0 1.5rem 1.5rem;
+            }
+
+            .product-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .product-thumb {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item {
+                padding: 1rem;
+            }
+
+            .stat-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PriceShare</span>
+            </a>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+                <a href="products.html" class="nav-link">Produits</a>
+                <a href="add-product.html" class="nav-link">Ajouter</a>
+                <a href="profile.html" class="nav-link active">Profil</a>
+                <a href="#" class="nav-link" onclick="logout()">Déconnexion</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Mon Profil</h1>
+                <p>Gérez vos informations et consultez vos contributions</p>
+            </div>
+
+            <div class="profile-layout">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 class="profile-name" id="profileFullName">Nom d'utilisateur</h2>
+                        <p class="profile-username" id="profileUsername">@username</p>
+                    </div>
+                    <div class="profile-body">
+                        <div class="profile-info-item">
+                            <div class="profile-info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="profile-info-text">
+                                <div class="profile-info-label">Nom d'utilisateur</div>
+                                <div class="profile-info-value" id="infoUsername">username</div>
+                            </div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="profile-info-text">
+                                <div class="profile-info-label">Téléphone</div>
+                                <div class="profile-info-value" id="infoPhone">+000 00 00 00 00</div>
+                            </div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="profile-info-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="profile-info-text">
+                                <div class="profile-info-label">Membre depuis</div>
+                                <div class="profile-info-value" id="infoJoinDate">Janvier 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="profile-content">
+                    <!-- Stats Section -->
+                    <div class="stats-section">
+                        <div class="stats-header">
+                            <h3><i class="fas fa-chart-bar"></i> Mes statistiques</h3>
+                            <p>Votre contribution à la communauté PriceShare</p>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="stat-value" id="userProductsCount">0</div>
+                                <div class="stat-label">Produits ajoutés</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="stat-value" id="daysSinceJoin">0</div>
+                                <div class="stat-label">Jours d'activité</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="stat-value" id="userRank">-</div>
+                                <div class="stat-label">Rang communauté</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div class="products-section">
+                        <div class="products-header">
+                            <h3><i class="fas fa-shopping-basket"></i> Mes produits</h3>
+                            <p>Les produits que vous avez ajoutés récemment</p>
+                        </div>
+                        <div class="products-list" id="userProductsList">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="products.html" class="mobile-nav-item">
+                <i class="fas fa-search"></i>
+                <span>Produits</span>
+            </a>
+            <a href="add-product.html" class="mobile-nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Ajouter</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item active">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!app.requireAuth()) {
+                return;
+            }
+
+            // Load profile data
+            loadProfile();
+        });
+
+        function loadProfile() {
+            const user = app.currentUser;
+            
+            // Update profile info
+            document.getElementById('profileFullName').textContent = user.fullName;
+            document.getElementById('profileUsername').textContent = `@${user.username}`;
+            document.getElementById('infoUsername').textContent = user.username;
+            document.getElementById('infoPhone').textContent = user.phone;
+            
+            // Format join date
+            const joinDate = new Date(user.joinDate);
+            const formattedDate = joinDate.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('infoJoinDate').textContent = formattedDate;
+            
+            // Update stats
+            updateStats();
+            
+            // Load user products
+            loadUserProducts();
+        }
+
+        function updateStats() {
+            const user = app.currentUser;
+            const userProducts = app.products.filter(p => p.addedBy === user.username);
+            
+            // Products count
+            document.getElementById('userProductsCount').textContent = userProducts.length;
+            
+            // Days since join
+            const joinDate = new Date(user.joinDate);
+            const today = new Date();
+            const daysDiff = Math.floor((today - joinDate) / (1000 * 60 * 60 * 24));
+            document.getElementById('daysSinceJoin').textContent = daysDiff;
+            
+            // User rank (simplified calculation)
+            const allUsers = app.getUsers();
+            const userRanks = allUsers.map(u => {
+                const userProductCount = app.products.filter(p => p.addedBy === u.username).length;
+                return { username: u.username, count: userProductCount };
+            });
+            
+            userRanks.sort((a, b) => b.count - a.count);
+            const userRankIndex = userRanks.findIndex(r => r.username === user.username);
+            const rank = userRankIndex >= 0 ? userRankIndex + 1 : '-';
+            
+            document.getElementById('userRank').textContent = `#${rank}`;
+        }
+
+        function loadUserProducts() {
+            const user = app.currentUser;
+            const userProducts = app.products
+                .filter(p => p.addedBy === user.username)
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5); // Show last 5 products
+            
+            const productsList = document.getElementById('userProductsList');
+            
+            if (userProducts.length === 0) {
+                productsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-plus-circle"></i>
+                        <h4>Aucun produit ajouté</h4>
+                        <p>Vous n'avez pas encore ajouté de produit à la communauté. Commencez dès maintenant !</p>
+                        <a href="add-product.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Ajouter mon premier produit
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            productsList.innerHTML = userProducts.map(product => `
+                <div class="product-item">
+                    <div class="product-thumb">
+                        ${product.image ? 
+                            `<img src="${product.image}" alt="${product.name}">` : 
+                            `<i class="fas fa-image"></i>`
+                        }
+                    </div>
+                    <div class="product-details">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-store">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${product.store}
+                        </div>
+                        <div class="product-date">Ajouté le ${app.formatDate(product.date)}</div>
+                    </div>
+                    <div class="product-price">${app.formatPrice(product.price)}</div>
+                </div>
+            `).join('');
+
+            // Add "View all" link if user has more than 5 products
+            const totalUserProducts = app.products.filter(p => p.addedBy === user.username).length;
+            if (totalUserProducts > 5) {
+                productsList.innerHTML += `
+                    <div style="text-align: center; padding: 1rem;">
+                        <a href="products.html?user=${user.username}" class="btn btn-secondary">
+                            <i class="fas fa-eye"></i>
+                            Voir tous mes produits (${totalUserProducts})
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                app.logout();
+            }
+        }
+    </script>
+</body>
+</html>
