@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceShare - Comparez les prix, économisez ensemble</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PriceShare</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#features" class="nav-link">Fonctionnalités</a>
+                <a href="#how-it-works" class="nav-link">Comment ça marche</a>
+                <a href="#download" class="nav-link">Télécharger</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Comparez les prix, 
+                    <span class="highlight">économisez ensemble</span>
+                </h1>
+                <p class="hero-subtitle">
+                    La première application collaborative pour comparer les prix en temps réel.
+                    Rejoignez la communauté et découvrez les meilleures offres près de chez vous.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                        Télécharger l'app
+                    </button>
+                    <button class="btn-secondary" id="learnMoreBtn">
+                        En savoir plus
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-count="15000">0</span>
+                        <span class="stat-label">Utilisateurs actifs</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="50000">0</span>
+                        <span class="stat-label">Produits comparés</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="25">0</span>
+                        <span class="stat-label">% d'économies moyennes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-interface">
+                            <div class="app-header">
+                                <div class="search-bar">
+                                    <i class="fas fa-search"></i>
+                                    <span>Rechercher un produit...</span>
+                                </div>
+                            </div>
+                            <div class="product-cards">
+                                <div class="product-card animate-slide">
+                                    <div class="product-image"></div>
+                                    <div class="product-info">
+                                        <div class="product-name">iPhone 15</div>
+                                        <div class="price-range">799€ - 899€</div>
+                                    </div>
+                                </div>
+                                <div class="product-card animate-slide" style="animation-delay: 0.2s;">
+                                    <div class="product-image"></div>
+                                    <div class="product-info">
+                                        <div class="product-name">MacBook Air</div>
+                                        <div class="price-range">1199€ - 1399€</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-elements">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-tag"></i>
+                        <span>-15% Économisé</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-users"></i>
+                        <span>Communauté</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Près de chez vous</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="problem-solution">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fini la galère pour trouver le meilleur prix</h2>
+                <p>Nous transformons la recherche du meilleur prix en expérience collaborative</p>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-item before">
+                    <div class="comparison-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3>Avant PriceShare</h3>
+                    <ul>
+                        <li>Recherches fastidieuses sur plusieurs sites</li>
+                        <li>Prix obsolètes et non fiables</li>
+                        <li>Aucune information sur les magasins locaux</li>
+                        <li>Perte de temps et d'argent</li>
+                    </ul>
+                </div>
+                <div class="comparison-item after">
+                    <div class="comparison-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Avec PriceShare</h3>
+                    <ul>
+                        <li>Prix actualisés par la communauté</li>
+                        <li>Comparaison instantanée et fiable</li>
+                        <li>Localisation des meilleures offres</li>
+                        <li>Économies garanties</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Des fonctionnalités pensées pour vous</h2>
+                <p>Découvrez tout ce que PriceShare peut faire pour vous aider à économiser</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>Recherche Intelligente</h3>
+                    <p>Filtrez par prix, localisation et catégorie. Trouvez exactement ce que vous cherchez en quelques secondes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Communauté Active</h3>
+                    <p>Bénéficiez de l'expérience collective. Chaque utilisateur contribue à enrichir la base de données.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Historique des Prix</h3>
+                    <p>Visualisez l'évolution des prix dans le temps. Achetez au meilleur moment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Géolocalisation</h3>
+                    <p>Trouvez les meilleures offres près de chez vous. Économisez aussi sur les frais de transport.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Ajout Facile</h3>
+                    <p>Partagez vos découvertes en un clic. Prenez une photo, ajoutez le prix, c'est fait !</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Alertes Prix</h3>
+                    <p>Soyez notifié quand le prix de votre produit favori baisse. Ne ratez plus aucune bonne affaire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comment ça marche ?</h2>
+                <p>Rejoignez la communauté en 3 étapes simples</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Inscrivez-vous</h3>
+                        <p>Créez votre compte gratuitement en quelques secondes. Aucune information de paiement requise.</p>
+                        <div class="step-visual">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Explorez</h3>
+                        <p>Découvrez les prix partagés par la communauté. Comparez et trouvez les meilleures offres.</p>
+                        <div class="step-visual">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Contribuez</h3>
+                        <p>Partagez vos découvertes avec la communauté. Plus nous sommes nombreux, plus nous économisons !</p>
+                        <div class="step-visual">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <h2>Pourquoi choisir PriceShare ?</h2>
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <i class="fas fa-piggy-bank"></i>
+                            <div>
+                                <h4>Économies garanties</h4>
+                                <p>25% d'économies en moyenne grâce à notre communauté active</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Gain de temps</h4>
+                                <p>Fini les recherches fastidieuses, trouvez le meilleur prix instantanément</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Fiabilité</h4>
+                                <p>Informations vérifiées et actualisées par la communauté</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>Gratuit à vie</h4>
+                                <p>Toutes les fonctionnalités essentielles, gratuitement et pour toujours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="benefits-visual">
+                    <div class="savings-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Vos économies ce mois</span>
+                        </div>
+                        <div class="savings-amount">
+                            <span class="amount" data-count="88500">0</span>
+                            <span class="currency">FCFA</span>
+                        </div>
+                        <div class="savings-details">
+                            <div class="detail">
+                                <span class="label">Meilleure économie</span>
+                                <span class="value">19 200 FCFA sur un smartphone</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Produits comparés</span>
+                                <span class="value">24</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section id="download" class="download-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Prêt à commencer à économiser ?</h2>
+                <p>Rejoignez des milliers d'utilisateurs qui économisent déjà avec PriceShare</p>
+                <div class="download-buttons">
+                    <a href="#" class="download-btn">
+                        <i class="fab fa-apple"></i>
+                        <div>
+                            <span class="download-text">Télécharger sur</span>
+                            <span class="download-store">App Store</span>
+                        </div>
+                    </a>
+                    <a href="#" class="download-btn">
+                        <i class="fab fa-google-play"></i>
+                        <div>
+                            <span class="download-text">Disponible sur</span>
+                            <span class="download-store">Google Play</span>
+                        </div>
+                    </a>
+                </div>
+                <p class="cta-note">
+                    <i class="fas fa-shield-alt"></i>
+                    Téléchargement 100% sécurisé et gratuit
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour vers le haut">
+        <svg class="progress-ring" width="60" height="60">
+            <circle class="progress-ring-circle" cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+            <circle class="progress-ring-progress" cx="30" cy="30" r="26" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>PriceShare</span>
+                    </div>
+                    <p>La comparaison de prix collaborative qui vous fait économiser.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Produit</h4>
+                        <a href="#">Fonctionnalités</a>
+                        <a href="#">Télécharger</a>
+                        <a href="#">Aide</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Légal</h4>
+                        <a href="#">Conditions d'utilisation</a>
+                        <a href="#">Politique de confidentialité</a>
+                        <a href="#">Mentions légales</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Contact</h4>
+                        <a href="#">Support</a>
+                        <a href="#">Partenariats</a>
+                        <a href="#">Presse</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PriceShare. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
